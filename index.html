@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TechStore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f4f3fc; --card:#ffffff; --text:#1b1b3a; --muted:#7a7a99; --line:#e4e1f5;
+  --primary:#6d28d9; --primary2:#8b5cf6; --soft:#ede9fe;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none}
+
+/* NAVBAR */
+header{background:linear-gradient(90deg,#0f1230,#1b1850);color:#fff;display:flex;align-items:center;gap:24px;padding:14px 28px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:800}
+.logo span{color:#a78bfa}
+nav{display:flex;gap:6px}
+nav a{color:#fff;padding:9px 18px;border-radius:12px;font-weight:600;font-size:15px}
+nav a.active{background:var(--primary2)}
+.search{flex:1;min-width:180px;max-width:420px;margin-left:auto}
+.search input{width:100%;padding:11px 16px;border-radius:24px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:15px;outline:none}
+.search input::placeholder{color:#c9c9e6}
+.login{background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff;padding:10px 20px;border-radius:12px;font-weight:700}
+
+/* LAYOUT */
+main{display:grid;grid-template-columns:220px 1fr;gap:20px;max-width:1280px;margin:0 auto;padding:20px}
+aside{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+aside h3{background:linear-gradient(90deg,#5b21b6,#7c3aed);color:#fff;padding:14px 16px;font-size:18px}
+aside ul{list-style:none;padding:10px}
+aside li a{display:block;padding:11px 12px;border-radius:12px;color:var(--text);font-weight:500}
+aside li a:hover{background:var(--soft)}
+aside li a.active{background:var(--soft);color:var(--primary2);font-weight:700}
+
+/* HERO */
+.hero{border-radius:18px;padding:36px 40px;color:#fff;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#0a1040,#2a1a8a 55%,#7c3aed);min-height:220px}
+.hero h1{font-size:44px;line-height:1.1}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#a855f7,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:10px 0 18px;font-size:19px;font-weight:600}
+.shop{display:inline-block;background:linear-gradient(90deg,#8b5cf6,#38bdf8);color:#fff;padding:11px 24px;border-radius:24px;font-weight:700}
+.hero img{max-width:320px;max-height:180px}
+
+/* PRODUCTS */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(109,40,217,.2)}
+.card.best{border-color:var(--primary2);box-shadow:0 0 0 2px var(--soft)}
+.badge{position:absolute;top:10px;left:10px;background:var(--primary2);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px}
+.heart{position:absolute;top:8px;right:12px;font-size:20px;color:var(--muted)}
+.pic{height:100px;display:flex;align-items:center;justify-content:center;margin:14px 0 8px}
+.pic img{max-width:100%;max-height:100px;object-fit:contain}
+.name{font-size:14px;font-weight:600}
+.price{color:var(--primary);font-weight:800;font-size:18px;margin:2px 0 10px}
+.price s{color:var(--muted);font-size:12px;font-weight:500;margin-left:6px}
+.btn{display:block;text-align:center;padding:9px;border-radius:10px;color:#fff;font-weight:700;font-size:14px}
+.purple{background:#7c3aed}.blue{background:#2563eb}.green{background:#16a34a}
+.orange{background:#f97316}.pink{background:#ec4899}.teal{background:#14b8a6}
+
+/* FOOTER */
+footer{background:linear-gradient(90deg,#0f1230,#1b1850);color:#fff;margin-top:20px}
+.foot{max-width:1280px;margin:0 auto;padding:26px 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+footer h4{margin-bottom:8px}
+footer p,footer a{font-size:14px;color:#d6d6ef;line-height:1.7}
+.copy{text-align:center;padding:12px;background:#2e1a7a;font-size:14px}
+
+/* RESPONSIVE */
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  main{grid-template-columns:1fr;padding:14px}
+  .hero{padding:24px}.hero h1{font-size:30px}.hero img{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="logo">🛒 Tech<span>Store</span></div>
+  <nav>
+    <a class="active" href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="search"><input type="search" placeholder="Search products..."></div>
+  <a class="login" href="#">👤 Login</a>
+</header>
+
+<main id="home">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <h3>▦ Categories</h3>
+    <ul>
+      <li><a class="active" href="#">🏠 All Products</a></li>
+      <li><a href="#">💻 Laptops</a></li>
+      <li><a href="#">📱 Mobiles</a></li>
+      <li><a href="#">🎧 Accessories</a></li>
+      <li><a href="#">⌚ Smart Watches</a></li>
+      <li><a href="#">🔊 Audio</a></li>
+      <li><a href="#">🎮 Gaming</a></li>
+      <li><a href="#">⋯ Others</a></li>
+    </ul>
+  </aside>
+
+  <section>
+
+    <!-- HERO BANNER -->
+    <div class="hero">
+      <div>
+        <h1>Upgrade Your<br><em>Tech Life</em></h1>
+        <p>Smarter. Faster. Better.</p>
+        <a class="shop" href="#products">Shop Now →</a>
+      </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="grid" id="products">
+
+      <div class="card best">
+        <span class="badge">Best Seller</span>
+        <span class="heart">♡</span>
+        <div class="pic"><img src="macbook.jpg" alt="MacBook Air M2"></div>
+        <div class="name">MacBook Air M2</div>
+        <div class="price">₹89,999 <s>₹1,19,999</s></div>
+        <a class="btn purple" href="#">🛒 Add to Cart</a>
+      </div>
+
+      <div class="card">
+        <span class="heart">♡</span>
+        <div class="pic"><img src="iphone-16.jpg" alt="iPhone 16"></div>
+        <div class="name">iPhone 16</div>
+        <div class="price">₹79,999</div>
+        <a class="btn blue" href="#">⚡ Buy Now</a>
+      </div>
+
+      <div class="card">
+        <span class="heart">♡</span>
+        <div class="pic"><img src="sonyheadphones.jpg" alt="Sony Headphones"></div>
+        <div class="name">Sony Headphones</div>
+        <div class="price">₹24,999</div>
+        <a class="btn green" href="#">🛒 Add to Cart</a>
+      </div>
+
+      <div class="card">
+        <span class="heart">♡</span>
+        <div class="pic"><img src="samsung.jpg" alt="Samsung Watch"></div>
+        <div class="name">Samsung Watch</div>
+        <div class="price">₹19,999</div>
+        <a class="btn orange" href="#">⚡ Buy Now</a>
+      </div>
+
+      <div class="card">
+        <span class="heart">♡</span>
+        <div class="pic"><img src="airpods-pro.jpg" alt="AirPods Pro"></div>
+        <div class="name">AirPods Pro</div>
+        <div class="price">₹24,900</div>
+        <a class="btn pink" href="#">🛒 Add to Cart</a>
+      </div>
+
+      <div class="card">
+        <span class="heart">♡</span>
+        <div class="pic"><img src="ps5.jpg" alt="PS5 Console"></div>
+        <div class="name">PS5 Console</div>
+        <div class="price">₹49,999</div>
+        <a class="btn teal" href="#">⚡ Buy Now</a>
+      </div>
+
+      <div class="card">
+        <span class="heart">♡</span>
+        <div class="pic"><img src="ipadair.jpg" alt="iPad Air"></div>
+        <div class="name">iPad Air</div>
+        <div class="price">₹54,999</div>
+        <a class="btn purple" href="#">🛒 Add to Cart</a>
+      </div>
+
+      <div class="card">
+        <span class="heart">♡</span>
+        <div class="pic"><img src="gamingmouse.jpg" alt="Gaming Mouse"></div>
+        <div class="name">Gaming Mouse</div>
+        <div class="price">₹2,499</div>
+        <a class="btn blue" href="#">⚡ Buy Now</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="foot">
+    <div>
+      <div class="logo">🛒 Tech<span>Store</span></div>
+      <p>Your One-Stop Tech Destination!</p>
+    </div>
+    <div>
+      <h4>About Us</h4>
+      <p>We bring the best technology at the best prices.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="#home">Home</a> | <a href="#products">Products</a> | <a href="#about">About</a> | <a href="#contact">Contact</a></p>
+    </div>
+    <div id="contact">
+      <h4>Contact Information</h4>
+      <p>✉️ support@techstore.com<br>📞 +91 98765 43210</p>
+    </div>
+  </div>
+  <div class="copy">© 2026 TechStore. All Rights Reserved.</div>
+</footer>
+
+</body>
+</html>
